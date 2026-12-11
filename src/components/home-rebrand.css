@@ -1,0 +1,26 @@
+.upm-home a{color:#3ddbe8;text-decoration:none}
+.upm-home a:hover{color:#8ff0f7}
+.upm-home a:focus-visible{outline:2px solid #3ddbe8;outline-offset:3px}
+.upm-home .card{transition:border-color .2s,transform .25s,box-shadow .25s}
+.upm-home .card:hover{border-color:#3ddbe8!important;transform:translateY(-4px);box-shadow:0 20px 50px -20px rgba(61,219,232,.5)}
+.upm-home .cover svg{transition:transform .7s}
+.upm-home .card:hover .cover svg{transform:scale(1.07)}
+.upm-home .btn{transition:filter .15s,transform .15s}
+.upm-home .btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.upm-home .nav a{color:#c9d3e8}
+.upm-home .nav a:hover{color:#fff}
+.upm-home 0%,.upm-home 100%{transform:translate(0,0) scale(1)}
+.upm-home 50%{transform:translate(50px,-40px) scale(1.18)}
+.upm-home 0%,.upm-home 100%{transform:translateY(0) rotate(var(--r,0deg))}
+.upm-home 50%{transform:translateY(-16px) rotate(var(--r,0deg))}
+.upm-home from{transform:translateX(0)}
+.upm-home to{transform:translateX(-50%)}
+.upm-home 0%,.upm-home 100%{opacity:.5}
+.upm-home 50%{opacity:1}
+.upm-home .glow{animation:drift 16s ease-in-out infinite}
+.upm-home .fl{animation:floaty 8s ease-in-out infinite}
+.upm-home .pl{animation:pulse 2.4s ease-in-out infinite}
+.upm-home .gt{background:linear-gradient(90deg,#3ddbe8,#8fa8ff 50%,#f2b84b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.upm-home *,.upm-home *::before,.upm-home *::after{animation:none!important;transition:none!important}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-40px) scale(1.18)}}@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-16px) rotate(var(--r,0deg))}}@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.upm-home *,.upm-home *::before,.upm-home *::after{animation:none!important;transition:none!important}}
