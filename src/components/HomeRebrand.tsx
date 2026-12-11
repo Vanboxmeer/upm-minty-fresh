@@ -2,9 +2,12 @@ import "./home-rebrand.css";
 import html from "./home-rebrand.html?raw";
 import NewsCards from "./NewsCards";
 import readingRaceIcon from "@/assets/apps/reading-race.png";
+import coachDrillsIcon from "@/assets/apps/coachdrills.svg";
+import nightlifeIcon from "@/assets/apps/everything-nightlife-mark.svg";
+import alchemistIcon from "@/assets/apps/fullmedia-alchemist.svg";
 import spinquestIcon from "@/assets/apps/spinquest-logo.png";
 
-const markup = html.replace(/__RR__/g, readingRaceIcon).replace(/__SQ__/g, spinquestIcon);
+const markup = html.replace(/__RR__/g, readingRaceIcon).replace(/__SQ__/g, spinquestIcon).replace(/__CD__/g, coachDrillsIcon).replace(/__EN__/g, nightlifeIcon).replace(/__FA__/g, alchemistIcon);
 const [before, after] = markup.split("<!--NEWS-->");
 
 const HomeRebrand = () => (
