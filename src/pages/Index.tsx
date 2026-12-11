@@ -1,7 +1,9 @@
 import { useEffect } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import TrustedBy from "@/components/TrustedBy";
+import AppsShowcase from "@/components/AppsShowcase";
+import RequestTool from "@/components/RequestTool";
+import ModulesShowcase from "@/components/ModulesShowcase";
 import HowItWorks from "@/components/HowItWorks";
 import Services from "@/components/Services";
 import AlchemistReachSpotlight from "@/components/AlchemistReachSpotlight";
@@ -25,11 +27,11 @@ const Index = () => {
   useEffect(() => {
     // SEO optimization for homepage
     updateMetaTags({
-      title: "UPM | Digital Marketing & Press Release Distribution",
+      title: "UPM | App & Game Development and Digital Marketing",
       description: "Growth platform built for digital marketing with press release distribution, KOL collaborations, and tier-1 media placements \u2014 powered by Fullmedia Alchemist Content and Reach.",
       keywords: "digital marketing, press release distribution, KOL collaborations, creator campaigns, media placements, content promotion, growth platform",
       canonical: "https://unitedpress.media/",
-      ogTitle: "UPM | Digital Marketing & Press Release Distribution",
+      ogTitle: "UPM | App & Game Development and Digital Marketing",
       ogDescription: "Growth platform built for digital marketing with press release distribution, KOL collaborations, and tier-1 media placements.",
       ogType: "website",
       ogUrl: "https://unitedpress.media/",
@@ -48,13 +50,15 @@ const Index = () => {
       <Header />
       <div className="min-h-screen bg-background pt-16 pb-16 md:pb-0">
         <Hero />
+        <AppsShowcase />
+        <RequestTool />
+        <ModulesShowcase />
         <Services />
         <HowItWorks />
         <CreatorCoverage />
         <AlchemistReachSpotlight />
         <InfluencerPlatforms />
         <FullmediaAlchemistSpotlight />
-        <TrustedBy />
         <FeaturedInMedia />
         <BlogSection />
         <PackageSelector />

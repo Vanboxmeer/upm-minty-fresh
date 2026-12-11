@@ -85,16 +85,16 @@ const Hero = () => {
       <div className="relative container mx-auto px-4 py-12 text-center">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight hero-up text-white">
-            <span className="block">Promotion & Media Partner for</span>
+            <span className="block">We build apps and games, and promote</span>
             <span className="bg-gradient-to-r from-primary via-retro-cyan to-primary-glow bg-clip-text text-transparent inline-block min-h-[1em] hero-shine">
               {currentBrand || '\u00A0'}
               <span className="animate-pulse text-primary ml-1 font-normal">|</span>
             </span>
           </h1>
           
-          <p className="text-lg sm:text-xl text-gray-300 mb-6 max-w-2xl mx-auto hero-up" style={{animationDelay:"0.2s"}}>Whatever you sell, we put it in front of the right people: creators, press and communities. You approve every placement before it is booked.</p>
+          <p className="text-lg sm:text-xl text-gray-300 mb-6 max-w-2xl mx-auto hero-up" style={{animationDelay:"0.2s"}}>UPM builds apps and games, then gets them noticed through creators, press and communities. You approve every placement before it is booked.</p>
           <div className="flex flex-wrap justify-center gap-2 mb-8">
-            {["Creator campaigns", "PR & press releases", "Native ads", "Social content", "Media features"].map((t, i) => (
+            {["App development", "Game development", "Creator campaigns", "PR & press releases", "Social content"].map((t, i) => (
               <span key={t} style={{animationDelay:`${0.4+i*0.1}s`}} className="hero-up px-3 py-1 rounded-full text-xs sm:text-sm text-gray-200 border border-white/20 bg-white/5 backdrop-blur-sm">{t}</span>
             ))}
           </div>

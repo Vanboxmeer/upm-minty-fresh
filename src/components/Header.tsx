@@ -54,6 +54,7 @@ const Header = () => {
             <a href="/" className="text-foreground hover:text-primary transition-colors">Home</a>
             <a href="/blog" className="text-foreground hover:text-primary transition-colors">News</a>
             <a href="/our-products" className="text-foreground hover:text-primary transition-colors">Apps</a>
+            <a href="/#request-a-tool" className="text-foreground hover:text-primary transition-colors">Request a tool</a>
 
             {/* Services Dropdown */}
             <DropdownMenu>
