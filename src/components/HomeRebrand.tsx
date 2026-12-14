@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import "./home-rebrand.css";
+import { useHomeEffects } from "./useHomeEffects";
 import html from "./home-rebrand.html?raw";
 import NewsCards from "./NewsCards";
 import readingRaceIcon from "@/assets/apps/reading-race.png";
@@ -10,8 +12,12 @@ import spinquestIcon from "@/assets/apps/spinquest-logo.png";
 const markup = html.replace(/__RR__/g, readingRaceIcon).replace(/__SQ__/g, spinquestIcon).replace(/__CD__/g, coachDrillsIcon).replace(/__EN__/g, nightlifeIcon).replace(/__FA__/g, alchemistIcon);
 const [before, after] = markup.split("<!--NEWS-->");
 
-const HomeRebrand = () => (
+const HomeRebrand = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  useHomeEffects(ref);
+  return (
   <div
+    ref={ref}
     className="upm-home"
     style={{ background: "#070b18", color: "#e8edf7", fontFamily: "'DM Sans', system-ui, sans-serif", lineHeight: 1.55, overflow: "hidden" }}
   >
@@ -19,6 +25,7 @@ const HomeRebrand = () => (
     <NewsCards />
     <div dangerouslySetInnerHTML={{ __html: after }} />
   </div>
-);
+  );
+};
 
 export default HomeRebrand;
