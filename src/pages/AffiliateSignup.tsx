@@ -14,16 +14,18 @@ const AffiliateSignup = () => {
   const [formData, setFormData] = useState({
     affiliate_name: '',
     affiliate_email: '',
-    company: ''
+    company: '',
+    website: '' // hidden honeypot; real visitors never see or fill it
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [referralCode, setReferralCode] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
   const { toast } = useToast();
 
   React.useEffect(() => {
     updateMetaTags({
       title: 'Referral Program | UPM',
-      description: 'Refer clients to UPM and earn a 10% commission. Free to join, no exclusivity, and your referral link works the moment you sign up.',
+      description: 'Refer clients to UPM and earn a 10% commission. Free to join and no exclusivity. We review each sign-up and email your referral link once approved.',
       keywords: 'referral program, affiliate program, partnership, digital marketing referrals, commission',
       canonical: 'https://unitedpress.media/affiliate-signup'
     });
@@ -60,25 +62,22 @@ const AffiliateSignup = () => {
       });
 
       const payload = (data ?? {}) as any;
-      // Signing up twice is not a failure: the function hands back the existing code,
-      // so show the link rather than an error.
-      const existingCode = payload?.referral_code ?? null;
-
-      if (error && !existingCode) {
-        throw new Error(error.message || 'Failed to submit application');
-      }
-      if (payload?.error && !existingCode) {
-        throw new Error(payload.error);
+      if (error || payload?.error) {
+        let message = payload?.error;
+        if (!message && error && (error as any).context?.json) {
+          try { message = (await (error as any).context.json())?.error; } catch { /* ignore */ }
+        }
+        throw new Error(message || error?.message || 'Failed to submit application');
       }
 
-      setReferralCode(existingCode);
-      setFormData({ affiliate_name: '', affiliate_email: '', company: '' });
+      // New sign-ups wait for approval, so no link is shown here.
+      setReferralCode(payload?.referral_code ?? null);
+      setSubmitted(true);
+      setFormData({ affiliate_name: '', affiliate_email: '', company: '', website: '' });
 
       toast({
-        title: payload?.error ? 'You were already signed up' : 'You are signed up',
-        description: existingCode
-          ? 'Your referral link is ready below.'
-          : 'We have your details and will be in touch with your referral link.',
+        title: 'Application received',
+        description: 'We review every sign-up and will email your referral link once it is approved.',
       });
     } catch (error: any) {
       toast({
@@ -108,7 +107,28 @@ const AffiliateSignup = () => {
             </p>
           </div>
 
-          {referralCode ? (
+          {submitted && !referralCode ? (
+            <Card className="border-primary/40">
+              <CardHeader>
+                <div className="flex items-center gap-2 text-primary mb-1">
+                  <CheckCircle2 className="h-5 w-5" />
+                  <CardTitle>Thanks, your application is in</CardTitle>
+                </div>
+                <CardDescription>
+                  We review every sign-up by hand. Once yours is approved, we&apos;ll email your
+                  referral link to the address you gave us.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Questions? Email{' '}
+                  <a href="mailto:brad@unitedpress.media" className="text-primary hover:underline">
+                    brad@unitedpress.media
+                  </a>.
+                </p>
+              </CardContent>
+            </Card>
+          ) : referralCode ? (
             <Card className="border-primary/40">
               <CardHeader>
                 <div className="flex items-center gap-2 text-primary mb-1">
@@ -143,7 +163,7 @@ const AffiliateSignup = () => {
               <CardHeader>
                 <CardTitle>Join the Referral Program</CardTitle>
                 <CardDescription>
-                  Two fields and you are done. Your link is generated straight away.
+                  Two fields and you are done. We review each sign-up and email your link once approved.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -186,8 +206,21 @@ const AffiliateSignup = () => {
                     />
                   </div>
 
+                  <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: '1px', height: '1px', overflow: 'hidden' }}>
+                    <label htmlFor="website">Website</label>
+                    <input
+                      id="website"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={handleChange}
+                    />
+                  </div>
+
                   <Button type="submit" className="w-full" disabled={isSubmitting}>
-                    {isSubmitting ? 'Signing you up...' : 'Get My Referral Link'}
+                    {isSubmitting ? 'Sending...' : 'Apply for My Referral Link'}
                   </Button>
                 </form>
               </CardContent>
@@ -202,7 +235,7 @@ const AffiliateSignup = () => {
               <CardContent>
                 <ul className="space-y-3 text-muted-foreground">
                   <li>&bull; 10% commission on what your referral spends with us</li>
-                  <li>&bull; A referral link that works the moment you sign up</li>
+                  <li>&bull; Your own referral link once your sign-up is approved</li>
                   <li>&bull; Visits through your link tagged to you automatically</li>
                   <li>&bull; Free to join, and nothing exclusive on your side</li>
                 </ul>
@@ -216,7 +249,7 @@ const AffiliateSignup = () => {
               <CardContent>
                 <ul className="space-y-3 text-muted-foreground">
                   <li>&bull; Sign up with your name and email</li>
-                  <li>&bull; Copy your referral link from the confirmation</li>
+                  <li>&bull; We review it and email your referral link once approved</li>
                   <li>&bull; Share it wherever your audience is</li>
                   <li>&bull; Commission is confirmed with you directly on any referral that becomes a client</li>
                 </ul>

@@ -23,7 +23,37 @@ serve(async (req) => {
   }
 
   try {
-    const { affiliate_email, affiliate_name, status, referral_code, notes }: NotificationRequest = await req.json();
+    // Only signed-in admins (admin_users) may send these emails. Hardened 2026-12-28.
+    const authHeader = req.headers.get('Authorization') ?? '';
+    const token = authHeader.replace(/^Bearer\s+/i, '');
+    const supabaseAdmin = createClient(
+      Deno.env.get('SUPABASE_URL') ?? '',
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
+      { auth: { persistSession: false, autoRefreshToken: false } },
+    );
+    const { data: userData } = await supabaseAdmin.auth.getUser(token);
+    const callerEmail = userData?.user?.email?.toLowerCase();
+    if (!callerEmail) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    }
+    const { data: adminRow } = await supabaseAdmin.from('admin_users').select('email').eq('email', callerEmail).maybeSingle();
+    if (!adminRow) {
+      return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    }
+
+    const body: NotificationRequest = await req.json();
+    const esc = (v: unknown) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    const affiliate_email = String(body.affiliate_email ?? '').trim();
+    const status = body.status === 'approved' ? 'approved' : 'declined';
+    const affiliate_name = esc(body.affiliate_name);
+    const referral_code = esc(body.referral_code);
+    const notes = body.notes ? esc(body.notes) : '';
+
+    // The email must belong to an affiliate whose status matches.
+    const { data: affRow } = await supabaseAdmin.from('affiliates').select('status').eq('affiliate_email', affiliate_email).maybeSingle();
+    if (!affRow || affRow.status !== status) {
+      return new Response(JSON.stringify({ error: 'No affiliate with that email and status' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    }
 
     console.log(`Sending ${status} notification to:`, affiliate_email);
 
