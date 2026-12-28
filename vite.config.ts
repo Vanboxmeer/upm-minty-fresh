@@ -180,7 +180,7 @@ const STATIC_META: Record<string, { title: string; description: string }> = {
   },
   'affiliate-signup': {
     title: 'Referral Program | Earn 10% With UPM',
-    description: 'Refer a brand to UPM and earn 10% of what they spend with us. Free to join, no exclusivity, and your referral link works the moment you sign up.',
+    description: 'Refer a brand to UPM and earn 10% of what they spend with us. Free to join and no exclusivity. Each sign-up is reviewed, and approved partners get their referral link by email.',
   },
   'privacy-policy': {
     title: 'Privacy Policy | UPM',
