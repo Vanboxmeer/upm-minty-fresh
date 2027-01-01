@@ -3,7 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.54.0";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 
 // process-affiliate-application (hardened 2026-12-28)
-// - New sign-ups are saved as 'pending' and wait for Brad's approval in /admin/affiliates.
+// - New sign-ups are saved as 'pending' and wait for admin approval in /admin/affiliates.
 //   No referral code is returned until then, and repeat sign-ups never reveal an existing code.
 // - Bot guards: hidden honeypot field, disposable-email block, and a cap on sign-ups per hour.
 

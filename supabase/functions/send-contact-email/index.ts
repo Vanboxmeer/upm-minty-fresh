@@ -115,7 +115,7 @@ const handler = async (req: Request): Promise<Response> => {
       },
       body: JSON.stringify({
         from: "UPM Contact Form <noreply@unitedpress.media>",
-        to: ["unitedpress.media@gmail.com"],
+        to: ["contact@unitedpress.media"],
         subject: `New Contact Form Submission from ${safeFirstName} ${safeLastName}`,
         html: `
           <h2>New Contact Form Submission</h2>

@@ -139,7 +139,7 @@ const handler = async (req: Request): Promise<Response> => {
                 <hr style="margin: 30px 0; border: none; border-top: 1px solid #eee;">
                 <p style="font-size: 12px; color: #666; text-align: center;">
                   You're receiving this because you subscribed to our newsletter. 
-                  <a href="mailto:unitedpress.media@gmail.com?subject=Unsubscribe">Unsubscribe</a>
+                  <a href="mailto:contact@unitedpress.media?subject=Unsubscribe">Unsubscribe</a>
                 </p>
               </div>
             `,

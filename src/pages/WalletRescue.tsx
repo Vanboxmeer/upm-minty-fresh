@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { CheckCircle, ShieldAlert, KeyRound, Ban, Clock, Mail } from "lucide-react";
 import { updateMetaTags } from "@/utils/seoUtils";
 
-const CONTACT = "mailto:brad@unitedpress.media?subject=Wallet%20rescue%20introduction";
+const CONTACT = "mailto:contact@unitedpress.media?subject=Wallet%20rescue%20introduction";
 
 const WalletRescue = () => {
   useEffect(() => {
@@ -54,7 +54,7 @@ const WalletRescue = () => {
             <Button size="lg" asChild>
               <a href={CONTACT}><Mail className="h-4 w-4 mr-2" />Request an introduction</a>
             </Button>
-            <p className="text-sm text-muted-foreground mt-4">brad@unitedpress.media</p>
+            <p className="text-sm text-muted-foreground mt-4">contact@unitedpress.media</p>
           </div>
         </section>
 
